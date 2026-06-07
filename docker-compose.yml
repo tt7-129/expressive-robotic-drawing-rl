@@ -1,0 +1,50 @@
+version: "3.9"
+
+services:
+  trainer:
+    build: .
+    image: jz200-trainer:latest
+    container_name: jz200-trainer
+    volumes:
+      - .:/app
+    command: >
+      bash -c "python -m src.training.train_ppo
+        --total_timesteps 800000 --seed 0
+        --save_dir /app/models --log_dir /app/logs"
+
+  demo:
+    image: jz200-trainer:latest
+    container_name: jz200-demo
+    depends_on: [trainer]
+    volumes:
+      - .:/app
+    command: >
+      bash -c "python -m src.evaluation.evaluate --protocol both --n_perturbed 20 --out /app/results/metrics.json --out_fixed /app/results/metrics_fixed.json --out_perturbed /app/results/metrics_perturbed.json &&
+               python -m src.evaluation.export_onnx &&
+               python -m src.evaluation.visualize &&
+               python -m src.utils.video"
+
+  tensorboard:
+    image: jz200-trainer:latest
+    container_name: jz200-tensorboard
+    depends_on: [trainer]
+    volumes:
+      - ./logs:/app/logs
+    ports:
+      - "6006:6006"
+    command: tensorboard --logdir /app/logs/tb --host 0.0.0.0 --port 6006
+
+  report:
+    image: texlive/texlive:latest
+    container_name: jz200-report
+    volumes:
+      - .:/work
+    working_dir: /work/report
+    command: >
+      bash -c "
+        apt-get update -qq && apt-get install -y -qq make 2>/dev/null || true;
+        for i in 1 2 3; do
+          pdflatex -interaction=nonstopmode -halt-on-error main.tex || true;
+        done;
+        ls -la report.pdf || echo 'no PDF produced'
+      "

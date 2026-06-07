@@ -1,0 +1,22 @@
+# Pinned versions tested on macOS arm64 (Python 3.10) and Python 3.9
+# Core ML / RL
+torch>=2.0,<2.4
+gymnasium>=0.29,<0.30
+stable-baselines3>=2.2,<2.4
+sb3-contrib>=1.5
+# Math / plotting
+numpy>=1.24
+matplotlib>=3.7
+pandas>=2.0
+# Image / canvas (optional; used by the rendered env)
+Pillow>=10.0
+# ONNX
+onnx>=1.14
+onnxruntime>=1.15
+# Video / image
+imageio[ffmpeg]>=2.31
+Pillow>=10.0
+# Misc
+tqdm>=4.65
+pyyaml>=6.0
+tensorboard>=2.14

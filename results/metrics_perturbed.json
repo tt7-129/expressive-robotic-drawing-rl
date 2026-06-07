@@ -1,0 +1,67 @@
+{
+  "protocol": "perturbed",
+  "n_per_pattern": 20,
+  "n_episodes": 100,
+  "overall": {
+    "n": 100,
+    "reward_mean": 452.3014257989722,
+    "reward_std": 117.00003834406486,
+    "completion_mean": 0.685625,
+    "completion_std": 0.12281631111237841,
+    "success_rate": 0.06,
+    "length_mean": 382.25,
+    "hausdorff_mean_cm": 2.9167620725929737
+  },
+  "per_pattern": {
+    "circle": {
+      "n": 20,
+      "reward_mean": 524.2425639317248,
+      "reward_std": 174.2380873527391,
+      "completion_mean": 0.76484375,
+      "completion_std": 0.13483845643540118,
+      "success_rate": 0.25,
+      "length_mean": 325.35,
+      "hausdorff_mean_cm": 3.101577404886484
+    },
+    "star": {
+      "n": 20,
+      "reward_mean": 478.2800409662226,
+      "reward_std": 100.80564988069898,
+      "completion_mean": 0.74921875,
+      "completion_std": 0.09201729381044288,
+      "success_rate": 0.05,
+      "length_mean": 385.9,
+      "hausdorff_mean_cm": 2.2375857643783092
+    },
+    "infinity": {
+      "n": 20,
+      "reward_mean": 417.48906444719177,
+      "reward_std": 75.59610476234654,
+      "completion_mean": 0.63671875,
+      "completion_std": 0.09441581005925193,
+      "success_rate": 0.0,
+      "length_mean": 400.0,
+      "hausdorff_mean_cm": 3.247373830527067
+    },
+    "sine": {
+      "n": 20,
+      "reward_mean": 417.64650610332757,
+      "reward_std": 91.01819723421094,
+      "completion_mean": 0.653125,
+      "completion_std": 0.11786808946087951,
+      "success_rate": 0.0,
+      "length_mean": 400.0,
+      "hausdorff_mean_cm": 2.6440425775945187
+    },
+    "chinese_yong": {
+      "n": 20,
+      "reward_mean": 423.8489535463947,
+      "reward_std": 85.1870185833013,
+      "completion_mean": 0.62421875,
+      "completion_std": 0.10333100934267658,
+      "success_rate": 0.0,
+      "length_mean": 400.0,
+      "hausdorff_mean_cm": 3.3532307855784893
+    }
+  }
+}
